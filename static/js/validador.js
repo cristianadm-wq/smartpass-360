@@ -18,6 +18,10 @@
   let scanning = false;
   let locked = false;
   const history = [];
+  const scanCanvas = document.createElement("canvas");
+const scanContext = scanCanvas.getContext("2d", {
+  willReadFrequently: true
+});
 
   function switchTab(name) {
     tabs.forEach((tab) => tab.classList.toggle("active", tab.dataset.scannerTab === name));
@@ -114,51 +118,129 @@
   }
 
   async function scanLoop() {
-    if (!scanning || !detector || video.readyState < 2) {
-      if (scanning) requestAnimationFrame(scanLoop);
-      return;
-    }
-    try {
+  if (!scanning || video.readyState < 2) {
+    if (scanning) requestAnimationFrame(scanLoop);
+    return;
+  }
+
+  try {
+    if (detector) {
       const codes = await detector.detect(video);
+
       if (codes.length && !locked) {
         await validateCode(codes[0].rawValue);
       }
-    } catch (_error) {
-      // Algunos cuadros no contienen un QR; se sigue intentando.
+    } else if (window.jsQR && scanContext) {
+      const width = video.videoWidth;
+      const height = video.videoHeight;
+
+      if (width && height) {
+        scanCanvas.width = width;
+        scanCanvas.height = height;
+
+        scanContext.drawImage(video, 0, 0, width, height);
+
+        const frame = scanContext.getImageData(
+          0, 0, width, height
+        );
+
+        const result = window.jsQR(
+          frame.data,
+          width,
+          height,
+          { inversionAttempts: "attemptBoth" }
+        );
+
+        if (result && result.data && !locked) {
+          await validateCode(result.data);
+        }
+      }
     }
-    if (scanning) window.setTimeout(() => requestAnimationFrame(scanLoop), 250);
+  } catch (error) {
+    console.debug("Intentando leer QR:", error);
   }
 
-  async function startCamera() {
-    if (!("BarcodeDetector" in window)) {
-      showToast("Lector no disponible", "Este navegador no admite BarcodeDetector. Utiliza Token o enlace.", "error");
-      switchTab("manual");
-      return;
-    }
-    if (!navigator.mediaDevices?.getUserMedia) {
-      showToast("Cámara no disponible", "Abre la aplicación desde localhost o un sitio HTTPS.", "error");
-      switchTab("manual");
-      return;
-    }
-    setButtonLoading(startButton, true, "Solicitando permiso...");
-    try {
-      const supported = await BarcodeDetector.getSupportedFormats();
-      if (!supported.includes("qr_code")) throw new Error("El navegador no reconoce códigos QR.");
-      detector = new BarcodeDetector({ formats: ["qr_code"] });
-      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
-      video.srcObject = stream;
-      await video.play();
-      scanning = true;
-      cameraStage.classList.add("streaming");
-      startButton.classList.add("hidden");
-      stopButton.classList.remove("hidden");
-      scanLoop();
-    } catch (error) {
-      showToast("No se pudo iniciar la cámara", error.message, "error");
-    } finally {
-      setButtonLoading(startButton, false);
-    }
+  if (scanning) {
+    window.setTimeout(() => requestAnimationFrame(scanLoop), 250);
   }
+}
+  
+
+async function startCamera() {
+  if (!navigator.mediaDevices?.getUserMedia) {
+    showToast(
+      "Cámara no disponible",
+      "Abre la aplicación desde HTTPS.",
+      "error"
+    );
+    return;
+  }
+
+  if (!window.isSecureContext) {
+    showToast(
+      "Conexión no segura",
+      "Necesitas abrir la página mediante HTTPS.",
+      "error"
+    );
+    return;
+  }
+
+  setButtonLoading(startButton, true, "Solicitando permiso...");
+
+  try {
+    detector = null;
+
+    if ("BarcodeDetector" in window) {
+      try {
+        const supported =
+          await window.BarcodeDetector.getSupportedFormats();
+
+        if (supported.includes("qr_code")) {
+          detector = new window.BarcodeDetector({
+            formats: ["qr_code"]
+          });
+        }
+      } catch (_error) {
+        detector = null;
+      }
+    }
+
+    if (!detector && typeof window.jsQR !== "function") {
+      throw new Error(
+        "No se cargó el lector QR. Comprueba tu conexión a internet."
+      );
+    }
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: { ideal: "environment" }
+      },
+      audio: false
+    });
+
+    video.srcObject = stream;
+    await video.play();
+
+    scanning = true;
+    cameraStage.classList.add("streaming");
+
+    startButton.classList.add("hidden");
+    stopButton.classList.remove("hidden");
+
+    scanLoop();
+
+  } catch (error) {
+    stopCamera();
+
+    showToast(
+      "No se pudo iniciar la cámara",
+      error.message,
+      "error"
+    );
+  } finally {
+    setButtonLoading(startButton, false);
+  }
+}
 
   function stopCamera() {
     scanning = false;
