@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Validador QR | SmartPass 360{% endblock %}
+
+{% block content %}
+<section class="section validator-page">
+  <div class="container">
+    <div class="page-heading center">
+      <span class="eyebrow">ESTACIÓN DE ACCESO</span>
+      <h1>Validador de pases</h1>
+      <p>Escanea un QR o escribe el folio/token. La API aceptará el primer uso y rechazará los siguientes.</p>
+    </div>
+
+    <div class="validator-layout">
+      <div class="scanner-card">
+        <div class="scanner-tabs" role="tablist" aria-label="Método de validación">
+          <button class="scanner-tab active" type="button" data-scanner-tab="camera">Cámara</button>
+          <button class="scanner-tab" type="button" data-scanner-tab="manual">Token o enlace</button>
+        </div>
+
+        <div id="camera-panel" class="scanner-panel active">
+          <div class="camera-stage">
+            <video id="camera-video" playsinline muted></video>
+            <div class="camera-empty">
+              <span class="camera-icon"></span>
+              <strong>Escáner listo</strong>
+              <p>Usa Chrome o Edge y permite el acceso a la cámara.</p>
+            </div>
+            <div class="scan-frame"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="camera-actions">
+            <button id="start-camera" class="button button-primary" type="button">Iniciar cámara</button>
+            <button id="stop-camera" class="button button-secondary hidden" type="button">Detener</button>
+          </div>
+          <p id="camera-help" class="field-help">En localhost la cámara funciona como contexto seguro. Si el navegador no admite lectura QR, utiliza el modo manual.</p>
+        </div>
+
+        <div id="manual-panel" class="scanner-panel">
+          <form id="manual-validation-form">
+            <label class="field field-wide">
+              <span>Pega el enlace, token o escribe el folio</span>
+              <input id="manual-code" type="text" autocomplete="off" placeholder="demo-smartpass-001 o URL completa" required>
+            </label>
+            <button class="button button-primary button-block" type="submit">Validar pase</button>
+          </form>
+          <div class="manual-demo-tip">
+            <strong>Prueba rápida</strong>
+            <p>En el tablero carga los datos de ejemplo y valida <code>demo-smartpass-001</code>. Repítelo para mostrar el bloqueo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="validation-result-column">
+        <div id="validation-result" class="validation-result idle" aria-live="polite">
+          <div class="result-symbol"><span>?</span></div>
+          <small>RESULTADO</small>
+          <h2>Esperando un pase</h2>
+          <p>El resultado aparecerá aquí después de consultar MongoDB.</p>
+          <div class="result-details hidden">
+            <div><small>Folio</small><strong data-result-folio>-</strong></div>
+            <div><small>Visitante</small><strong data-result-name>-</strong></div>
+            <div><small>Experiencia</small><strong data-result-service>-</strong></div>
+            <div><small>Estado</small><strong data-result-state>-</strong></div>
+          </div>
+        </div>
+
+        <div class="validation-history-card">
+          <div class="card-heading">
+            <div><span class="eyebrow">EN ESTA PANTALLA</span><h3>Últimas lecturas</h3></div>
+            <button id="clear-history" class="text-button" type="button">Limpiar</button>
+          </div>
+          <div id="validation-history" class="validation-history">
+            <p class="empty-state">Todavía no hay validaciones.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/validador.js') }}" defer></script>
+{% endblock %}

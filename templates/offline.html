@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Sin conexión | SmartPass 360{% endblock %}
+{% block content %}
+<section class="section offline-page">
+  <div class="container narrow-container">
+    <div class="offline-card">
+      <div class="offline-symbol"><span></span></div>
+      <span class="eyebrow">MODO SIN CONEXIÓN</span>
+      <h1>La aplicación sigue aquí</h1>
+      <p>La estructura básica está disponible, pero las reservaciones y validaciones necesitan conexión para consultar MongoDB.</p>
+      <button class="button button-primary" type="button" onclick="location.reload()">Volver a intentar</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

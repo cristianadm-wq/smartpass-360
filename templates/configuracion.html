@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Configurar MongoDB | SmartPass 360{% endblock %}
+
+{% block content %}
+<section class="section setup-page">
+  <div class="container narrow-container">
+    <div class="setup-card">
+      <div class="setup-icon">DB</div>
+      <span class="eyebrow">CONFIGURACIÓN INICIAL</span>
+      <h1>Conecta MongoDB para iniciar</h1>
+      {% if error %}<p class="setup-error">{{ error }}</p>{% else %}<p class="setup-success">MongoDB está conectado. Ya puedes abrir la demostración.</p>{% endif %}
+
+      <ol class="setup-steps">
+        <li><span>1</span><div><strong>Copia el archivo de ejemplo</strong><p>En la carpeta del proyecto, duplica <code>.env.example</code> y nómbralo <code>.env</code>.</p></div></li>
+        <li><span>2</span><div><strong>Pega tu conexión</strong><p>Reemplaza el valor de <code>MONGO_URI</code> por la cadena completa de MongoDB Atlas.</p></div></li>
+        <li><span>3</span><div><strong>Reinicia Flask</strong><p>Detén la terminal con Ctrl + C y vuelve a ejecutar <code>python app.py</code>.</p></div></li>
+      </ol>
+
+      <div class="code-sample"><span>MONGO_DB=smartpass_demo</span><span>RESERVA_MINUTOS=5</span></div>
+      <a class="button button-primary" href="{{ url_for('index') }}">Probar nuevamente</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

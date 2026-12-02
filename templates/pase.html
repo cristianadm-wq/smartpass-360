@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Mi pase | SmartPass 360{% endblock %}
+
+{% block content %}
+<section class="section pass-page" data-token="{{ token }}">
+  <div class="container pass-layout">
+    <div class="pass-copy">
+      <span class="eyebrow">PASE DIGITAL</span>
+      <h1>Tu reservación está lista</h1>
+      <p>Presenta este QR en el acceso. La API consultará su estado en MongoDB antes de autorizarlo.</p>
+
+      <div class="pass-actions desktop-actions">
+        <button id="share-pass" class="button button-primary" type="button">Compartir pase</button>
+        <a id="download-qr" class="button button-secondary" href="#" download="smartpass-qr.png">Descargar QR</a>
+      </div>
+
+      <div class="technical-proof">
+        <span>Demostración técnica</span>
+        <ul>
+          <li>El QR contiene un enlace con token, no datos personales.</li>
+          <li>El estado se vuelve a consultar cada vez que abres el pase.</li>
+          <li>Al validar, MongoDB cambia ACTIVO por UTILIZADO.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="pass-card" class="digital-pass loading">
+      <div class="pass-shine"></div>
+      <div class="pass-card-header">
+        <div class="pass-brand"><span>SP</span><div><strong>SmartPass</strong><small>360</small></div></div>
+        <span id="pass-status" class="status-badge neutral">CARGANDO</span>
+      </div>
+      <div class="pass-card-main">
+        <small class="pass-overline">EXPERIENCIA</small>
+        <h2 id="pass-service">Consultando...</h2>
+        <p id="pass-category" class="muted">Espera un momento</p>
+        <div class="pass-person-row">
+          <div><small>VISITANTE</small><strong id="pass-name">-</strong></div>
+          <div><small>ACCESOS</small><strong id="pass-quantity">-</strong></div>
+        </div>
+        <div class="qr-panel">
+          <img id="pass-qr" alt="Código QR del pase" width="230" height="230">
+          <div id="qr-placeholder" class="qr-placeholder">Generando QR...</div>
+        </div>
+        <div id="countdown-box" class="countdown-box">
+          <small>TIEMPO RESTANTE</small>
+          <strong id="pass-countdown">--:--</strong>
+        </div>
+      </div>
+      <div class="pass-card-footer">
+        <div><small>FOLIO</small><strong id="pass-folio">-</strong></div>
+        <div><small>CREADO</small><strong id="pass-created">-</strong></div>
+      </div>
+    </div>
+
+    <div class="pass-actions mobile-actions">
+      <button class="button button-primary" type="button" data-share-pass>Compartir</button>
+      <button id="cancel-pass" class="button button-danger" type="button">Cancelar reservación</button>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pase.js') }}" defer></script>
+{% endblock %}

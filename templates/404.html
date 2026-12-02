@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Página no encontrada | SmartPass 360{% endblock %}
+{% block content %}
+<section class="section error-page"><div class="container narrow-container"><div class="error-card"><strong>404</strong><h1>Esta ruta no existe</h1><p>Regresa al inicio para continuar la demostración.</p><a class="button button-primary" href="{{ url_for('index') }}">Ir al inicio</a></div></div></section>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Error interno | SmartPass 360{% endblock %}
+{% block content %}
+<section class="section error-page"><div class="container narrow-container"><div class="error-card"><strong>500</strong><h1>Algo no salió como esperábamos</h1><p>Revisa la terminal y la conexión con MongoDB antes de intentar nuevamente.</p><a class="button button-primary" href="{{ url_for('index') }}">Volver</a></div></div></section>
+{% endblock %}
