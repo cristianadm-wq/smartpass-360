@@ -1,0 +1,19 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Instalar dependencias SmartPass",
+      "type": "shell",
+      "windows": {
+        "command": ".venv\\Scripts\\python.exe -m pip install -r requirements.txt"
+      },
+      "linux": {
+        "command": ".venv/bin/python -m pip install -r requirements.txt"
+      },
+      "osx": {
+        "command": ".venv/bin/python -m pip install -r requirements.txt"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

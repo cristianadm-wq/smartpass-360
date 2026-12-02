@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Reservar | SmartPass 360{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="live-dot"></span> Experiencia web completa</span>
+      <h1>Reserva. Recibe tu pase.<br><span>Entra con un QR.</span></h1>
+      <p>Una demostración lista para mostrar cómo el frontend conversa con una API, MongoDB conserva el estado y un código QR se valida una sola vez.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#experiencias">Elegir experiencia</a>
+        <a class="button button-secondary" href="{{ url_for('validador') }}">Abrir validador</a>
+      </div>
+      <div class="mini-proof">
+        <div><strong>01</strong><span>Reserva</span></div>
+        <div><strong>02</strong><span>Pase QR</span></div>
+        <div><strong>03</strong><span>Validación</span></div>
+        <div><strong>04</strong><span>Estadísticas</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="Vista previa del pase digital">
+      <div class="phone-frame">
+        <div class="phone-speaker"></div>
+        <div class="phone-screen">
+          <div class="pass-preview-top">
+            <span class="pass-logo">SP</span>
+            <span class="status-badge active">ACTIVO</span>
+          </div>
+          <p class="preview-label">PASE DIGITAL</p>
+          <h2>Laboratorio de IA</h2>
+          <p>Ana Torres · 2 accesos</p>
+          <div class="fake-qr" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="preview-folio"><span>FOLIO</span><strong>SP-DEMO-001</strong></div>
+        </div>
+      </div>
+      <div class="floating-card card-api"><small>API</small><strong>201 Creada</strong></div>
+      <div class="floating-card card-db"><small>MongoDB</small><strong>Estado: ACTIVO</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="flow-strip">
+  <div class="container flow-grid">
+    <article><span>1</span><div><strong>Selecciona</strong><small>Una experiencia con cupo real</small></div></article>
+    <article><span>2</span><div><strong>Reserva</strong><small>La API genera folio y token</small></div></article>
+    <article><span>3</span><div><strong>Presenta</strong><small>El pase contiene un QR seguro</small></div></article>
+    <article><span>4</span><div><strong>Valida</strong><small>El segundo uso se rechaza</small></div></article>
+  </div>
+</section>
+
+<section id="experiencias" class="section experiences-section">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">CATÁLOGO EN MONGODB</span>
+        <h2>Elige una experiencia</h2>
+        <p>Los cupos se actualizan desde la API, no están escritos en la pantalla.</p>
+      </div>
+      <button id="refresh-services" class="icon-button" type="button" title="Actualizar servicios" aria-label="Actualizar servicios">↻</button>
+    </div>
+
+    <div id="services-grid" class="services-grid" aria-live="polite">
+      {% for _ in range(4) %}
+      <article class="service-card skeleton-card" aria-hidden="true">
+        <div class="skeleton skeleton-icon"></div>
+        <div class="skeleton skeleton-line short"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-button"></div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section demo-explainer">
+  <div class="container explainer-grid">
+    <div>
+      <span class="eyebrow">LO QUE PUEDES MOSTRAR EN CLASE</span>
+      <h2>Una sola demostración conecta todo el semestre</h2>
+      <p>Abre MongoDB Atlas junto a esta aplicación y enseña cómo cambia el mismo documento: primero <b>ACTIVO</b>, después <b>UTILIZADO</b> y, al intentar nuevamente, <b>RECHAZADO</b>.</p>
+    </div>
+    <div class="architecture-card">
+      <div><span>Usuario</span><small>Formulario</small></div>
+      <i>→</i>
+      <div><span>Flask</span><small>Reglas</small></div>
+      <i>→</i>
+      <div><span>MongoDB</span><small>Estado</small></div>
+      <i>→</i>
+      <div><span>Pase</span><small>Respuesta</small></div>
+    </div>
+  </div>
+</section>
+
+<dialog id="reservation-dialog" class="reservation-dialog">
+  <form id="reservation-form" method="dialog" novalidate>
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Cerrar">×</button>
+    <span class="eyebrow">NUEVA RESERVACIÓN</span>
+    <h2 id="dialog-service-name">Experiencia</h2>
+    <p id="dialog-service-meta" class="muted">Selecciona tus datos para generar el pase.</p>
+
+    <input id="service-id" name="servicio_id" type="hidden">
+    <div class="form-grid">
+      <label class="field field-wide">
+        <span>Nombre completo</span>
+        <input id="customer-name" name="nombre" type="text" minlength="3" maxlength="80" autocomplete="name" placeholder="Ej. Ana Torres" required>
+      </label>
+      <label class="field field-wide">
+        <span>Correo de demostración</span>
+        <input id="customer-email" name="correo" type="email" maxlength="120" autocomplete="email" placeholder="ana@ejemplo.com" required>
+      </label>
+      <label class="field">
+        <span>Número de accesos</span>
+        <select id="reservation-quantity" name="cantidad" required>
+          <option value="1">1 persona</option>
+          <option value="2">2 personas</option>
+          <option value="3">3 personas</option>
+          <option value="4">4 personas</option>
+          <option value="5">5 personas</option>
+          <option value="6">6 personas</option>
+        </select>
+      </label>
+      <div class="field reservation-time">
+        <span>Tiempo para usarlo</span>
+        <strong>{{ reserva_minutos }} minutos</strong>
+      </div>
+    </div>
+
+    <div class="dialog-note">
+      <span>i</span>
+      <p>La API comprobará el cupo, generará un folio y guardará la reservación en MongoDB.</p>
+    </div>
+    <button id="submit-reservation" class="button button-primary button-block" type="submit">
+      <span>Crear reservación y pase</span>
+    </button>
+  </form>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/index.js') }}" defer></script>
+{% endblock %}

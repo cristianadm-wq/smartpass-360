@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#132238">
+  <meta name="description" content="Demostración SmartPass 360: reservación, pase QR, validación y tablero con Flask y MongoDB.">
+  <link rel="manifest" href="{{ url_for('manifest') }}">
+  <link rel="icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192.png') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+  <title>{% block title %}SmartPass 360{% endblock %}</title>
+</head>
+<body data-page="{{ page_name|default('') }}">
+  <div class="background-orb orb-one"></div>
+  <div class="background-orb orb-two"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="SmartPass 360 - inicio">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span><strong>SmartPass</strong><small>360</small></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+        <span class="sr-only">Abrir menú</span>
+      </button>
+
+      <nav id="main-nav" class="main-nav" aria-label="Navegación principal">
+        <a class="{{ 'active' if page_name == 'inicio' else '' }}" href="{{ url_for('index') }}">Reservar</a>
+        <a class="{{ 'active' if page_name == 'validador' else '' }}" href="{{ url_for('validador') }}">Validar QR</a>
+        <a class="{{ 'active' if page_name == 'tablero' else '' }}" href="{{ url_for('tablero') }}">Tablero</a>
+      </nav>
+
+      <div class="header-actions">
+        <span id="mongo-status" class="connection-pill pending">
+          <span class="status-dot"></span>
+          <span class="connection-text">Conectando</span>
+        </span>
+        <button id="install-app" class="button button-small button-ghost hidden" type="button">Instalar app</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>SmartPass 360</strong>
+        <p>Demostración local - Flask + MongoDB + QR + PWA</p>
+      </div>
+      <div class="footer-flow" aria-label="Flujo tecnológico">
+        <span>Frontend</span><i></i><span>API Flask</span><i></i><span>MongoDB</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

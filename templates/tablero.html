@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Tablero | SmartPass 360{% endblock %}
+
+{% block content %}
+<section class="section dashboard-page">
+  <div class="container">
+    <div class="dashboard-heading">
+      <div>
+        <span class="eyebrow">DATOS EN TIEMPO REAL</span>
+        <h1>Tablero de reservaciones</h1>
+        <p>Los indicadores se calculan desde los documentos guardados en MongoDB.</p>
+      </div>
+      <div class="dashboard-actions">
+        <span id="dashboard-updated" class="updated-label">Sin actualizar</span>
+        <button id="refresh-dashboard" class="button button-secondary" type="button">Actualizar</button>
+      </div>
+    </div>
+
+    <div class="metric-grid">
+      <article class="metric-card metric-total"><div class="metric-icon">Σ</div><div><small>TOTAL</small><strong data-metric="total">0</strong><span>reservaciones</span></div></article>
+      <article class="metric-card metric-active"><div class="metric-icon">A</div><div><small>ACTIVAS</small><strong data-metric="activos">0</strong><span>listas para usar</span></div></article>
+      <article class="metric-card metric-used"><div class="metric-icon">✓</div><div><small>UTILIZADAS</small><strong data-metric="utilizados">0</strong><span>accesos aceptados</span></div></article>
+      <article class="metric-card metric-closed"><div class="metric-icon">×</div><div><small>CERRADAS</small><strong data-metric="cerrados">0</strong><span>vencidas o canceladas</span></div></article>
+    </div>
+
+    <div class="dashboard-grid">
+      <article class="dashboard-card chart-card">
+        <div class="card-heading"><div><span class="eyebrow">DEMANDA</span><h2>Experiencias más solicitadas</h2></div></div>
+        <div id="popular-chart" class="bar-chart"><p class="empty-state">Crea reservaciones para ver la gráfica.</p></div>
+      </article>
+
+      <article class="dashboard-card capacity-card">
+        <div class="card-heading"><div><span class="eyebrow">CAPACIDAD</span><h2>Cupos disponibles</h2></div></div>
+        <div id="capacity-list" class="capacity-list"><p class="empty-state">Consultando servicios...</p></div>
+      </article>
+    </div>
+
+    <article class="dashboard-card recent-card">
+      <div class="card-heading">
+        <div><span class="eyebrow">MOVIMIENTOS</span><h2>Reservaciones recientes</h2></div>
+        <a class="text-button" href="{{ url_for('validador') }}">Abrir validador →</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Folio</th><th>Visitante</th><th>Experiencia</th><th>Accesos</th><th>Estado</th><th>Actualización</th></tr></thead>
+          <tbody id="recent-table"><tr><td colspan="6" class="empty-cell">Todavía no hay reservaciones.</td></tr></tbody>
+        </table>
+      </div>
+    </article>
+
+    {% if demo_controls %}
+    <article class="demo-controls">
+      <div>
+        <span class="eyebrow">CONTROLES DOCENTES</span>
+        <h2>Prepara o reinicia la demostración</h2>
+        <p>Estos botones solo afectan las colecciones <code>smartpass_servicios</code> y <code>smartpass_reservas</code> de la base configurada.</p>
+      </div>
+      <div class="demo-control-actions">
+        <button id="load-samples" class="button button-primary" type="button">Cargar 6 ejemplos</button>
+        <button id="reset-demo" class="button button-danger" type="button">Reiniciar demostración</button>
+      </div>
+    </article>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tablero.js') }}" defer></script>
+{% endblock %}

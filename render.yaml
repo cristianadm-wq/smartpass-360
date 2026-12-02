@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: smartpass-360-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /api/salud
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: MONGO_DB
+        value: smartpass_demo
+      - key: RESERVA_MINUTOS
+        value: 5
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEMO_CONTROLS
+        value: false

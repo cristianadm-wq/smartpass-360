@@ -1,0 +1,58 @@
+SMARTPASS 360 - INICIO RAPIDO
+==============================
+
+Este proyecto ya incluye:
+- Flask y API.
+- MongoDB Atlas.
+- Reservacion con cupo real.
+- Pase digital y QR generado localmente.
+- Validador por camara o token.
+- Bloqueo del segundo uso.
+- Tablero con estadisticas.
+- PWA instalable y pagina sin conexion.
+
+WINDOWS - FORMA MAS FACIL
+-------------------------
+1. Descomprime el ZIP.
+2. Abre Visual Studio Code.
+3. Selecciona Archivo > Abrir carpeta y elige SmartPass_360.
+4. Haz doble clic en iniciar_windows.bat.
+5. La primera vez se creara .env. Abre ese archivo.
+6. Pega tu cadena completa de Atlas en MONGO_URI.
+7. Ejecuta otra vez iniciar_windows.bat.
+8. Abre http://127.0.0.1:5000
+
+MAC O LINUX
+-----------
+1. Descomprime y abre la carpeta en Visual Studio Code.
+2. Copia .env.example con el nombre .env.
+3. Pega tu cadena de Atlas en MONGO_URI.
+4. En la terminal ejecuta:
+
+   chmod +x iniciar_mac_linux.sh
+   ./iniciar_mac_linux.sh
+
+5. Abre http://127.0.0.1:5000
+
+DEMOSTRACION RECOMENDADA
+------------------------
+1. En Inicio crea una reservacion.
+2. Muestra el pase y su QR.
+3. Abre Validador QR y pega el token o escanealo.
+4. Valida una vez: debe aceptar.
+5. Valida nuevamente: debe rechazar.
+6. Abre Tablero para observar las estadisticas.
+7. En MongoDB Atlas revisa smartpass_demo > smartpass_reservas.
+
+DATOS DE EJEMPLO
+----------------
+En Tablero usa "Cargar 6 ejemplos". Para probar el validador escribe:
+
+demo-smartpass-001
+
+Vuelve a escribirlo para mostrar que el segundo uso se rechaza.
+
+IMPORTANTE
+----------
+Nunca subas el archivo .env a GitHub ni muestres tu cadena de conexion.
+
